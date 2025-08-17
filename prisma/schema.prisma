@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        Int     @id @default(autoincrement())
+  auth0Id   String  @unique
+  name      String?
+  email     String?
+  isManager Boolean @default(false)
+  shifts    Shift[]
+  createdAt DateTime @default(now())
+}
+
+model Location {
+  id        Int     @id @default(autoincrement())
+  name      String
+  lat       Float
+  lng       Float
+  radiusKm  Float
+  createdAt DateTime @default(now())
+}
+
+model Shift {
+  id           Int      @id @default(autoincrement())
+  user         User     @relation(fields: [userId], references: [id])
+  userId       Int
+  clockInAt    DateTime
+  clockInLat   Float?
+  clockInLng   Float?
+  clockInNote  String?
+  clockOutAt   DateTime?
+  clockOutLat  Float?
+  clockOutLng  Float?
+  clockOutNote String?
+}
